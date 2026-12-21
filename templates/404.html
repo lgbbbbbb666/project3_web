@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Page not found{% endblock %}
+
+{% block content %}
+<section class="status-page wrap-narrow">
+  <p class="eyebrow">404 · Not found</p>
+  <h1 class="page-title">There is nothing at this address.</h1>
+  <p class="page-lead">The post may have been removed, or the link may be typed incorrectly. Every published post is still listed on the homepage.</p>
+  <div class="status-actions">
+    <a class="button" href="{% url 'blogs:home' %}">Back to the journal</a>
+  </div>
+</section>
+{% endblock %}

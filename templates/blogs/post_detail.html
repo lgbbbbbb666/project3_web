@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — {{ author.display_name }}{% endblock %}
+{% block description %}{{ post.text|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<article class="article wrap-narrow">
+  <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">←</span> All posts</a>
+
+  <header class="article-header">
+    <p class="eyebrow">{{ post.date_added|date:"F j, Y" }} · {{ post.owner.get_full_name|default:post.owner.username }}</p>
+    <h1 class="article-title">{{ post.title }}</h1>
+    <div class="article-meta">
+      <span>{{ post.text|wordcount }} words</span>
+      {% if post.owner == user %}
+        <a class="button button-ghost" href="{% url 'blogs:edit_post' post.pk %}">Edit post</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="prose">
+    {{ post.text|linebreaks }}
+  </div>
+
+  <footer class="article-footer">
+    <p>Thanks for reading. <a href="{% url 'blogs:home' %}">More posts</a></p>
+  </footer>
+</article>
+{% endblock %}

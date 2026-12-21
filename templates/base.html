@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ author.display_name }} — Personal blog{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ author.tagline }}{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{% url 'blogs:home' %}">{{ author.first_name }} <em>{{ author.last_name }}</em></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="{% url 'blogs:home' %}">Journal</a>
+        <a href="{% url 'blogs:new_post' %}">Write</a>
+        {% if user.is_authenticated %}
+          <span class="nav-divider" aria-hidden="true"></span>
+          <span class="nav-user">{{ user.get_full_name|default:user.username }}</span>
+          <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="link-button" type="submit">Sign out</button>
+          </form>
+        {% else %}
+          <a class="nav-signin" href="{% url 'login' %}">Sign in</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="wrap messages" role="status">
+        {% for message in messages %}
+          <p class="message">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-mark">{{ author.display_name }} · Personal blog</p>
+      <p class="footer-note">Built with Django · Since {{ author.since }} · <a href="{% url 'blogs:home' %}">All posts are public</a></p>
+    </div>
+  </footer>
+</body>
+</html>

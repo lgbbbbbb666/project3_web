@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}403 — Edit refused{% endblock %}
+
+{% block content %}
+<section class="status-page wrap-narrow">
+  <p class="eyebrow">403 · Forbidden</p>
+  <h1 class="page-title">This post belongs to another author.</h1>
+  <p class="page-lead">
+    {% if user.is_authenticated %}
+      You are signed in as <strong>{{ user.username }}</strong>, but this article was written by someone else.
+    {% else %}
+      You need to be signed in as the author to edit this article.
+    {% endif %}
+    The edit was refused before the form was processed, so nothing changed.
+  </p>
+  <div class="status-actions">
+    <a class="button" href="{% url 'blogs:home' %}">Back to the journal</a>
+    <a class="text-link" href="{% url 'login' %}">Sign in with another account</a>
+  </div>
+</section>
+{% endblock %}

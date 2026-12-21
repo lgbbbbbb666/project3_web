@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ author.display_name }} — Personal blog{% endblock %}
+
+{% block content %}
+<section class="hero wrap">
+  <p class="eyebrow">Personal blog · Shenzhen</p>
+  <div class="hero-grid">
+    <div class="hero-lead">
+      <h1 class="hero-name">{{ author.display_name }}</h1>
+      <p class="hero-tagline">{{ author.tagline }}</p>
+    </div>
+    <div class="hero-aside">
+      <div class="monogram" aria-hidden="true">{{ author.initials }}</div>
+      <p class="hero-bio">{{ author.bio }}</p>
+      <p class="hero-meta">Writing since {{ author.since }} <span class="dot">·</span> {{ posts|length }} post{{ posts|length|pluralize }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="posts wrap" id="writing">
+  <div class="section-head">
+    <h2>Writing</h2>
+    <span class="section-note">Everything, newest first</span>
+  </div>
+
+  {% if posts %}
+    <ol class="post-list">
+      {% for post in posts %}
+        <li class="post-row">
+          <time class="post-date" datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"M j, Y" }}</time>
+          <div class="post-main">
+            <h3 class="post-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+            <p class="post-excerpt">{{ post.text|truncatewords:36 }}</p>
+            <p class="post-byline">
+              By {{ post.owner.get_full_name|default:post.owner.username }}
+              <span class="dot">·</span>
+              <a class="read-link" href="{{ post.get_absolute_url }}">Read the post <span aria-hidden="true">→</span></a>
+            </p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="empty-state">
+      <p>No posts yet. The first one is probably still in the editor.</p>
+      <a class="button" href="{% url 'blogs:new_post' %}">Write the first post</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

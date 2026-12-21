@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "edit" %}Edit post{% else %}New post{% endif %} — {{ author.display_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page wrap-narrow">
+  <p class="eyebrow">{% if mode == "edit" %}Editing{% else %}New entry{% endif %}</p>
+  <h1 class="page-title">{% if mode == "edit" %}Edit your post{% else %}Write something worth reading{% endif %}</h1>
+  <p class="page-lead">
+    {% if mode == "edit" %}
+      The form opens with the saved title and text. Saving updates this same post — it does not create a new one.
+    {% else %}
+      You are signed in as <strong>{{ user.username }}</strong>. The post will be published under your name and appear on the public homepage.
+    {% endif %}
+  </p>
+
+  <form class="post-form" method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="field">
+      <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      {{ form.title.errors }}
+      <p class="field-hint">A short, specific title works best.</p>
+    </div>
+
+    <div class="field">
+      <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+      {{ form.text }}
+      {{ form.text.errors }}
+      <p class="field-hint">Plain text. Leave a blank line between paragraphs.</p>
+    </div>
+
+    <div class="form-actions">
+      <button class="button" type="submit">{% if mode == "edit" %}Save changes{% else %}Publish post{% endif %}</button>
+      {% if mode == "edit" %}
+        <a class="text-link" href="{{ post.get_absolute_url }}">Cancel</a>
+      {% else %}
+        <a class="text-link" href="{% url 'blogs:home' %}">Cancel</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}
